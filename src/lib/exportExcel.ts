@@ -46,6 +46,27 @@ function timestamp(): string {
 export function exportExcel(result: ProcessResult) {
   const wb = XLSX.utils.book_new();
 
+  const hasilRows: (string | number)[][] = [];
+  result.resultRows.forEach((r, index) => {
+    const previous = index > 0 ? result.resultRows[index - 1] : undefined;
+    if (previous && previous.gl !== r.gl) hasilRows.push([]);
+
+    hasilRows.push([
+      r.gl,
+      r.account,
+      r.name,
+      r.purDoc,
+      r.assignment,
+      r.documentNo,
+      r.type,
+      r.pstngDate,
+      r.amount,
+      r.lcurr,
+      r.text,
+      r.keterangan,
+    ]);
+  });
+
   const hasil = makeSheet(
     [
       "G/L",
@@ -61,20 +82,7 @@ export function exportExcel(result: ProcessResult) {
       "Text",
       "Keterangan",
     ],
-    result.resultRows.map((r) => [
-      r.gl,
-      r.account,
-      r.name,
-      r.purDoc,
-      r.assignment,
-      r.documentNo,
-      r.type,
-      r.pstngDate,
-      r.amount,
-      r.lcurr,
-      r.text,
-      r.keterangan,
-    ]),
+    hasilRows,
     [8],
   );
   XLSX.utils.book_append_sheet(wb, hasil, "Hasil");
