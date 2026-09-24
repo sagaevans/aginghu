@@ -153,7 +153,7 @@ export async function parseSheetFile(file: File): Promise<ParseResult> {
     headerCells.forEach((h, idx) => {
       if (h === target) found.push(idx);
     });
-    if (found.length > 0) map[key] = found[0];
+    if (found.length > 0) map[key] = found[0]!;
     if (found.length > 1) {
       notes.push(`Header ganda "${FIELDS[key]}" ditemukan (${found.length}x), kolom pertama yang dipakai.`);
     }

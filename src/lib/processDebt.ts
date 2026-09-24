@@ -65,7 +65,7 @@ export function processDebt(rows: RawRow[]): ProcessResult {
       return;
     }
 
-    const parent = mainRows[0];
+    const parent = mainRows[0]!;
     const baseAmount = round2(mainRows.reduce((s, r) => s + r.amount, 0));
     const totalPlus = round2(plusRows.reduce((s, r) => s + r.amount, 0));
     const netto = round2(baseAmount + totalPlus);
