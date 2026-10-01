@@ -104,6 +104,15 @@ export function UploadCard({
             {error}
           </div>
         )}
+
+        <div className="border-t border-border pt-4">
+          <Button variant="outline" size="sm" onClick={exportTemplate}>
+            <Download className="mr-2 h-4 w-4" /> Unduh Template Excel
+          </Button>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Bingung format kolomnya? Unduh template ini dulu.
+          </p>
+        </div>
       </CardContent>
     </Card>
   );
