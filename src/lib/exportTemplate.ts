@@ -1,4 +1,5 @@
-import * as XLSX from "xlsx";
+// xlsx-js-style: build SheetJS dengan dukungan gaya sel (header tebal), API identik dengan xlsx.
+import * as XLSX from "xlsx-js-style";
 
 /**
  * Header baku template. Ditulis persis (kapitalisasi dan tanda baca) agar dikenali
