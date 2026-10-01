@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { FileSpreadsheet, Upload, X } from "lucide-react";
+import { Download, FileSpreadsheet, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { exportTemplate } from "@/lib/exportTemplate";
 
 interface Props {
   file: File | null;
@@ -103,6 +104,15 @@ export function UploadCard({
             {error}
           </div>
         )}
+
+        <div className="border-t border-border pt-4">
+          <Button variant="outline" size="sm" onClick={exportTemplate}>
+            <Download className="mr-2 h-4 w-4" /> Unduh Template Excel
+          </Button>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Bingung format kolomnya? Unduh template ini dulu.
+          </p>
+        </div>
       </CardContent>
     </Card>
   );
