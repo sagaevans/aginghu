@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { FileSpreadsheet, Upload, X } from "lucide-react";
+import { Download, FileSpreadsheet, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { exportTemplate } from "@/lib/exportTemplate";
 
 interface Props {
   file: File | null;
